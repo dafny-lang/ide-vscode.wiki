@@ -4,4 +4,9 @@ Welcome to the ide-vscode wiki!
 
 - [ ] Download newest Release from GitHub (https://github.com/DafnyVSCode/dafny/wiki#todo)
 - [ ] Clean up Configuration Options
+-
+
+## TODO Features
+
+- [ ] Document outlines
 
