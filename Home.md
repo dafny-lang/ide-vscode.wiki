@@ -9,4 +9,4 @@ Welcome to the ide-vscode wiki!
 ## TODO Features
 
 - [ ] Document outlines
-
+- [ ] "Not Used Yet" should not be shown on classes with `Main`-method
