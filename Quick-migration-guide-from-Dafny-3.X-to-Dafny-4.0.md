@@ -1,0 +1,96 @@
+# Migration to Dafny 4.0
+
+## Function keywords
+
+After careful considerations and debates, we decided to simplify the cumbersome "function method" keyword that indicated a compiled function, and replaced it with simply "function".
+
+Before:
+```dafny
+// Ghost declarations
+predicate P() {}
+function F() {}
+twostate predicate P() {}
+least predicate P() {}
+greatest predicate P() {}
+twostate function F() {}
+static predicate P() {} // In types with members
+static function P() {} // In types with members
+
+// Compiled declarations
+function method F() {}
+predicate method F() {}
+static predicate method P() {} // In types with members
+static function method P() {} // In types with members
+```
+
+With Dafny 4.0, the keyword "method" is no longer use, only the "ghost" keyword remain like for variables:
+```dafny
+// Ghost code
+ghost predicate P() {}
+ghost function F() {}
+twostate predicate P() {}
+least predicate P() {}
+greatest predicate P() {}
+twostate function F() {}
+static ghost predicate P() {} // In types with members
+static ghost function P() {} // In types with members
+
+// Compiled code
+predicate P() {}
+function F() {}
+static predicate P() {}
+static function F() {}
+```
+
+**Migration instructions**
+
+If you don't want to migrate now, and/or you want to ensure your code will compile even with an updated version of 4.0, you can compile with the option `--function-syntax 3`, or define it on a per-module basis, like this:
+
+```dafny
+module {:options "--function-syntax 3"} MyModule {
+  // Dafny 3-like code.
+}
+```
+
+Now, if you are ready to make the change, it's quite easy
+1. Ensure there is no more `{:options "--function-syntax 3"}` in your code.
+2. Look for the regex `(?<!(?:twostate|least|greatest)\s+)(function|predicate)(?!\s+method)` in your code and replace it by `ghost $1`
+3. Look for the regex `(function|predicate)\s+method` and replace it by `$1`
+
+## Quantifier Syntax
+
+We decided to support [multiple per-variable range](https://github.com/dafny-lang/dafny/pull/2195) in comprehensions, separated by commas.
+
+Before, the first two were equivalent
+```dafny
+print set x | 0 <= x < 10, y
+print (set x | 0 <= x < 10), y
+```
+
+With Dafny 4.0, it becomes equivalent to the following
+```dafny
+print set x | 0 <= x < 10, y
+print (set x | 0 <= x < 10, y)
+```
+
+**Migration instructions**
+
+This change is likely to have minimal impact.
+If you don't want to migrate now, and/or you want to ensure your code will compile even with an updated version of 4.0, you can compile with the option `--quantifier-syntax 3`, or define it on a per-module basis, like this:
+```dafny
+module {:options "--quantifier-syntax 3"} MyModule {
+  // Dafny 3-like code.
+}
+```
+You can even define multiple options like this:
+```dafny
+module {:options "--function-syntax 3 --quantifier-syntax 3"} MyModule {
+  // Dafny 3-like code.
+}
+```
+
+If you are ready to migrate,
+* Ensure there is no more `{:options "--quantifier-syntax 3"}` in your code.
+* Only sets don't require the `::` explicit element, so they are the only vulnerable expressions.
+* Look at all the `set(?!<)` to find all the set comprehensions, and verify that it is not followed by a comma that could be captured by the set comprehension.
+* If that the case, wrap your comprehensions with parentheses, or provide an explicit term using `::` like `set x <- xs :: x`.
