@@ -1,5 +1,10 @@
 # Migration to Dafny 4.0
 
+**TL;DR**
+
+* Change plain `function` to `ghost function` and  `function method` to `function`. Same for `predicate`. `function ... by method` stays the same.
+* Surround set comprehensions without a `::` and followed by a comma by a set of `()`, because the new parsing rules make that the comma is captured by the set comprehension
+
 ## Function keywords
 
 After careful considerations and debates, we decided to simplify the cumbersome "function method" keyword that indicated a compiled function, and replaced it with simply "function".
