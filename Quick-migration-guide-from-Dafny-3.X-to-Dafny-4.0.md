@@ -8,7 +8,7 @@
 
 ## Function keywords
 
-After careful considerations and debates, we decided to simplify the cumbersome "function method" keyword that indicated a compiled function, and replaced it with simply "function". Now `ghost` functions and methods are declared the same way --- with a `ghost` modifier.
+After careful consideration and debate, the Dafny designers decided to simplify the cumbersome "function method" keyword that indicated a compiled function, and replace it with simply "function", despite the backwards incompatibility this causes. Now `ghost` functions and methods are declared the same way --- with a `ghost` modifier.
 
 Before:
 ```dafny
@@ -70,6 +70,11 @@ Now, if you are ready to make the change, it's quite easy
 1. Ensure there are no more `{:options "--function-syntax:3"}` in your code.
 2. Look for the regex `(?<!(?:twostate|least|greatest)\s+)(function|predicate)(?!\s+method)` in your code and replace it by `ghost $1`
 3. Look for the regex `(function|predicate)\s+method` and replace it by `$1`
+
+You can also make the change in two steps, which helps assure that nothing is missed, using `--function-syntax:migration3to4`.
+1. Start with a program P that compiles without error with command-line option --function-syntax:3, and there are no more `{:options "--function-syntax:3"}` in your code.
+2. Change to using --function-syntax:migration3to4. The effect of this is to require `ghost function` instead of `function` (similarly for `predicate`), while leaving `function method` as legal. So now all `function` declarations will be parse errors and they can be readily spotted and changed to `ghost function`.
+3. Then change to `--function-syntax:4`. Now the `function method` declarations are errors and can be spotted and changed to `function` declarations.
 
 ## Quantifier Syntax
 
