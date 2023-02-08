@@ -2,6 +2,9 @@
 
 **TL;DR**
 
+* Dafny now has a verb-oriented command-line (`dafny run ...`, `dafny verify ...` etc.), which you are encouraged to use. Some defaults are changed when using the new CLI.
+   - The option `/compileVerbose` which printed out information about generated files was on by default. It is changed to ``-verbose`, which is off by default.
+   - `--definite-assignment` TODO
 * Change plain `function` to `ghost function` and  `function method` to `function`. Same for `predicate`. `method` and `function ... by method` stays the same.
 * Surround set comprehensions without a `::` and followed by a comma by a set of `()`; new parsing rules capture that comma by the set comprehension
 * The default for `--unicode-char` is now true instead of false. Use an explicit option to select one or the other, if needed.
@@ -9,9 +12,6 @@
 * The `PropagateFailure` and `Extract` members of a failure-compatible type are expected to be functions, not methods.
 Having them be methods is deprecated and will become illegal with Dafny 4.
 * `opaque` is now a keyword and may not be an identifier. It replaces the attribute `{:opaque}`, which is now deprecated.
-* Dafny now has a verb-oriented command-line (`dafny run ...`, `dafny verify ...` etc.), which you are encouraged to use. Some defaults are changed when using the new CLI.
-   - The option `/compileVerbose` which printed out information about generated files was on by default. It is changed to ``-verbose`, which is off by default.
-   - `--definite-assignment` TODO
 
 ## Function keywords
 
