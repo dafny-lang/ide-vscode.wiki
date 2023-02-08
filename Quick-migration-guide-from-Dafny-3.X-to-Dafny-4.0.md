@@ -8,6 +8,10 @@
 * These previously deprecated attributes are removed: `:heapQuantifier`, `:dllimport`, `:handle`.
 * The `PropagateFailure` and `Extract` members of a failure-compatible type are expected to be functions, not methods.
 Having them be methods is deprecated and will become illegal with Dafny 4.
+* `opaque` is now a keyword and may not be an identifier. It replaces the attribute `{:opaque}`, which is now deprecated.
+* Dafny now has a verb-oriented command-line (`dafny run ...`, `dafny verify ...` etc.), which you are encouraged to use. Some defaults are changed when using the new CLI.
+   - The option `/compileVerbose` which printed out information about generated files was on by default. It is changed to ``-verbose`, which is off by default.
+   - `--definite-assignment` TODO
 
 ## Function keywords
 
