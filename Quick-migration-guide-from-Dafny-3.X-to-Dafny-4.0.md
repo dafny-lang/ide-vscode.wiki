@@ -3,7 +3,7 @@
 **TL;DR**
 
 * Dafny now has a verb-oriented command-line (`dafny run ...`, `dafny verify ...` etc.), which you are encouraged to use. Some defaults are changed when using the new CLI.
-* Change plain `function` to `ghost function` and  `function method` to `function`. Same for `predicate`.
+* Change plain `function` to `ghost function` and  `function method` to `function`. Same for `predicate`.  
   `method` and `function ... by method` stays the same.
 * Surround set comprehensions without a `::` and followed by a comma by a set of `()`; new parsing rules capture that comma by the set comprehension
 * The default for `--unicode-char` is now true instead of false. Use an explicit option to select one or the other, if needed.
