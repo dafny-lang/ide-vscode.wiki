@@ -13,6 +13,44 @@
 Having them be methods is deprecated and will become illegal with Dafny 4.
 * `opaque` is now a keyword and may not be an identifier. It replaces the attribute `{:opaque}`, which is now deprecated.
 
+These are described briefly below. The [Reference Manual](https://dafny.org/latest/DafnyRef/DafnyRef) gives more detail.
+
+## Command-line
+
+Dafny now has a command-oriented command-line syntax, like many other tools (git, for example). Command-lines are written as
+`dafny <verb> <files, folders, options>` where the verbs execute a number of common operations:
+- `dafny resolve` - just parse and type-check the files (like the previous `/compile:0 /noVerify`)
+- `dafny verify` - parse, type-check, and verify the files (like `/compile:0`)
+- `dafny translate <target language>` - parse, type-check, verify (unless `--no-verify` is an option), and translate to target language source code (like `/compile:0 /spillTargetCode:3)
+- `dafny build` - all of `translate` plus compiling the source code to an executable (e.g. an .exe or .dll or executable .jar)
+(like `/compile:2`)
+- `dafny run` - build and run a Dafny program (like `compile:4`)
+
+These commands take different sets of options appropriate to their function. And the options are now in double-hyphen style.
+
+In addition, the Dafny team is adding other kinds of operations. For example
+- `dafny format` to reformat soruce code in a standard style
+- `dafny audit` to report possible soundness problems in the target code
+- `dafny test` to run executable tests
+Plus other such tools are under discussion or development or experimentation.
+
+## Changes in option defaults
+
+With the change to the new CLI and option style, there are some changes in defaults and renamings of options (e.g. `/timeLimit` to `--verification-time-limit`)
+
+### Definite assignment
+
+The rules around definite assignment are now stricter, to aid in assuring soundness and determinism. There are three combinations to think about:
+- `--enforce-determinism` : enforces a strict rule of variables needing to be assigned a value before they are used and that all compiled constructs must be deterministic, so that the resulting programs produce the same results on each run
+- (default) : strict definite assignment, but not necessarily deterministic
+- `--relax-definite-assignment` : more relaxed rules abut definite assignment
+
+As an example of the change
+
+### Verbosity
+
+`-compileVerbose` is now `--verbose` and is by default off
+
 ## Function keywords
 
 After careful consideration and debate, the Dafny designers decided to simplify the cumbersome "function method" keyword that indicated a compiled function, and replace it with simply "function", despite the backwards incompatibility this causes. Now `ghost` functions and methods are declared the same way --- with a `ghost` modifier.
