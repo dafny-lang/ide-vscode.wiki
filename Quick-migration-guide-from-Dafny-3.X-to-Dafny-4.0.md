@@ -11,6 +11,8 @@ Having them be methods is deprecated and will become illegal with Dafny 4.
 * `opaque` is now a keyword and may not be used as an identifier. It replaces the attribute `{:opaque}`, which is now deprecated.
 * These previously deprecated attributes are removed: `:heapQuantifier`, `:dllimport`, `:handle`.
 
+In addition, the IDE itself has new functionality. For example, we've started to add error explanations (both [here](https://dafny.org/dafny/HowToFAQ/Errors) and in the hover information of the IDE) and quick fixes, with more to come.
+
 These changes are described briefly below. The [Reference Manual](https://dafny.org/latest/DafnyRef/DafnyRef) gives more detail.
 
 ## Command-line
