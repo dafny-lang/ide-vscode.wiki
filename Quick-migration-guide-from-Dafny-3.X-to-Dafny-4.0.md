@@ -8,12 +8,12 @@
 * Change plain `function` to `ghost function` and  `function method` to `function`. Same for `predicate`. `method` and `function ... by method` stays the same.
 * Surround set comprehensions without a `::` and followed by a comma by a set of `()`; new parsing rules capture that comma by the set comprehension
 * The default for `--unicode-char` is now true instead of false. Use an explicit option to select one or the other, if needed.
-* These previously deprecated attributes are removed: `:heapQuantifier`, `:dllimport`, `:handle`.
 * The `PropagateFailure` and `Extract` members of a failure-compatible type are expected to be functions, not methods.
 Having them be methods is deprecated and will become illegal with Dafny 4.
-* `opaque` is now a keyword and may not be an identifier. It replaces the attribute `{:opaque}`, which is now deprecated.
+* `opaque` is now a keyword and may not be used as an identifier. It replaces the attribute `{:opaque}`, which is now deprecated.
+* These previously deprecated attributes are removed: `:heapQuantifier`, `:dllimport`, `:handle`.
 
-These are described briefly below. The [Reference Manual](https://dafny.org/latest/DafnyRef/DafnyRef) gives more detail.
+These changes are described briefly below. The [Reference Manual](https://dafny.org/latest/DafnyRef/DafnyRef) gives more detail.
 
 ## Command-line
 
@@ -44,8 +44,25 @@ The rules around definite assignment are now stricter, to aid in assuring soundn
 - `--enforce-determinism` : enforces a strict rule of variables needing to be assigned a value before they are used and that all compiled constructs must be deterministic, so that the resulting programs produce the same results on each run
 - (default) : strict definite assignment, but not necessarily deterministic
 - `--relax-definite-assignment` : more relaxed rules abut definite assignment
+Note that 'definite assignment' means that their was an assignment to a variable, not that it is known what the assigned value is.
 
-As an example of the change
+As an example of the change:
+```dafny
+method m() returns (r: int) {
+  var i: int;
+  return i;
+}
+```
+has no complaints with `--relax-definite-assignment`, but will provoke an error with the default.
+
+However,
+```dafny
+method m() returns (r: int) {
+  var i: int := *;
+  return i;
+}
+```
+is OK with the default setting (`i` is given an arbitrary value), but will provoke an error if compiled with `--enforce-determinism`.
 
 ### Verbosity
 
