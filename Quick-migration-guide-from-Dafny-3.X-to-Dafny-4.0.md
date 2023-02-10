@@ -17,27 +17,28 @@ Having them be methods is deprecated and will become illegal with Dafny 4.
 
 After careful consideration and debate, the Dafny designers decided to simplify the cumbersome "function method" keyword that indicated a compiled function, and replace it with simply "function", despite the backwards incompatibility this causes. Now `ghost` functions and methods are declared the same way --- with a `ghost` modifier.
 
-Before:
-```dafny
-// Ghost declarations
-predicate P() {}
-function F() {}
-twostate predicate P() {}
-least predicate P() {}
-greatest predicate P() {}
-twostate function F() {}
-static predicate P() {} // In types with members
-static function P() {} // In types with members
-ghost method M() {}
-static ghost method M() {}
-
-// Compiled declarations
-function method F() {}
-predicate method F() {}
-static predicate method P() {} // In types with members
-static function method P() {} // In types with members
-method M() {}
-static method M() {}
+-----------------------------------------------------|----------------------------------
+Dafny 3:                                             |         Dafny 4:
+-----------------------------------------------------|----------------------------------
+// Ghost declarations                                |
+predicate P() {}                                     |  ghost predicate() {}
+function F() {}                                      |  ghost function() {}
+twostate predicate P() {}                            |  twostate predicate P() {}
+least predicate P() {}                               |  least predicate P() {} 
+greatest predicate P() {}                            |  greatest predicate P() {}
+twostate function F() {}                             |  twostate function F() {}
+static predicate P() {} // In types with members     |  static ghost predicate P() {}
+static function P() {} // In types with members      |  static ghost function P() {}
+ghost method M() {}                                  |  ghost method M() {}
+static ghost method M() {}                           |
+                                                     |
+// Compiled declarations                             |
+function method F() {}                               |  function method F() {}
+predicate method F() {}                              |  predicate method F() {}
+static predicate method P() {} // In types with members |  static predicate P() {}
+static function method P() {} // In types with members  |  static function P() {}
+method M() {}                                        |  method M() {}
+static method M() {}                                 |  static method M() {}
 ```
 
 With Dafny 4.0, the keyword pair "function method" is no longer use, only the "ghost" keyword is used, like for methods and variables:
