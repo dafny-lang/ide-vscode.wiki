@@ -30,7 +30,7 @@ Dafny now has a command-oriented command-line syntax, like many other tools (git
 These commands take different sets of options appropriate to their function. And the options are now in double-hyphen style.
 
 In addition, the Dafny team is adding other kinds of operations. For example
-- `dafny format` to reformat soruce code in a standard style
+- `dafny format` to reformat source code in a standard style
 - `dafny audit` to report possible soundness problems in the target code
 - `dafny test` to run executable tests
 Plus other such tools are under discussion or development or experimentation.
@@ -76,26 +76,26 @@ After careful consideration and debate, the Dafny designers decided to simplify 
 With Dafny 4.0, the keyword pair "function method" is no longer use, only the "ghost" keyword is used, like for methods and variables:
 
 
-Dafny 3:                                             |         Dafny 4:
------------------------------------------------------|----------------------------------
-// Ghost declarations                                |
-predicate P() {}                                     |  ghost predicate() {}
-function F() {}                                      |  ghost function() {}
-twostate predicate P() {}                            |  twostate predicate P() {}
-least predicate P() {}                               |  least predicate P() {} 
-greatest predicate P() {}                            |  greatest predicate P() {}
-twostate function F() {}                             |  twostate function F() {}
-static predicate P() {} // In types with members     |  static ghost predicate P() {}
-static function P() {} // In types with members      |  static ghost function P() {}
-ghost method M() {}                                  |  ghost method M() {}
-static ghost method M() {}                           |  static ghost method M() {} 
-// Compiled declarations                             |
-function method F() {}                               |  function method F() {}
-predicate method F() {}                              |  predicate method F() {}
-static predicate method P() {} // In types with members |  static predicate P() {}
-static function method P() {} // In types with members  |  static function P() {}
-method M() {}                                        |  method M() {}
-static method M() {}                                 |  static method M() {}
+Dafny 3:                                             |         Dafny 4:                 | Changed?
+-----------------------------------------------------|----------------------------------|---------
+Ghost declarations                                   |                                  | 
+`predicate P() {}`                                   |  `ghost predicate() {}`          | Different
+`function F() {}`                                    |  `ghost function() {}`           | Different
+`twostate predicate P() {}`                          |  `twostate predicate P() {}`     | Same
+`least predicate P() {}`                             |  `least predicate P() {}`        | Same
+`greatest predicate P() {}`                          |  `greatest predicate P() {}`     | Same
+`twostate function F() {}`                           |  `twostate function F() {}`      | Same
+`static predicate P() {} // In types with members`   |  `static ghost predicate P() {}` | Same
+`static function P() {} // In types with members`    |  `static ghost function P() {}`  | Same
+`ghost method M() {}`                                |  `ghost method M() {}`           | Same
+`static ghost method M() {}`                         |  `static ghost method M() {}`    | Same
+Compiled declarations                                |                                  | 
+`function method F() {}`                             |  `function F() {}`               | Different
+`predicate method F() {}`                            |  `predicateF() {}`               | Different
+`static predicate method P() {} // In types with members` |  `static predicate P() {}`  | Same
+`static function method P() {} // In types with members`  |  `static function P() {}`   | Same
+`method M() {}`                                      |  `method M() {}`                 | Same
+`static method M() {}`                               |  `static method M() {}`          | Same
 
 **Migration instructions**
 
