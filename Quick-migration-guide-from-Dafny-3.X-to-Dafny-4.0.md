@@ -161,3 +161,17 @@ If you are ready to migrate,
 * Only set comprehensions are sensitive to this change (because the `::` is optional).
 * Look at all the `set(?!<)` to find all the set comprehensions, and verify that they are not followed by a comma that could be captured by the set comprehension.
 * If that the case, wrap your comprehensions with parentheses, or provide an explicit term using `::` like `set x <- xs :: x`.
+
+## Z3 version
+
+For several years, Dafny has been distributed and tested with Z3 version 4.8.5. With Dafny 4.0, we have updated the default Z3 version to 4.12.1. Due to a large number of accumulated changes in Z3, some proofs that go through with 4.8.5 will not go through with 4.12.1. In general, these tend to be proofs that depend on large definitions or make heavy use of universally or existentially quantified predicates.
+
+To evaluate your code with Z3 4.12.1 while still using Dafny 3.x:
+* Download a Z3 4.12.1 binary from [here](https://github.com/Z3Prover/z3/releases/tag/z3-4.12.1)
+* Run Dafny with `--solver-path /path/to/z3` or `/proverOpt:PROVER_PATH=/path/to/z3`
+
+To continue using Z3 4.8.5 with Dafny 4.0:
+* Download a Z3 4.8.5 binary from [here](https://github.com/Z3Prover/z3/releases/tag/Z3-4.8.5)
+* Run Dafny with `--solver-path /path/to/z3` or `/proverOpt:PROVER_PATH=/path/to/z3`
+
+To update your proofs to work with Z3 4.12.1, the sections on [making proofs go through](https://dafny.org/latest/DafnyRef/DafnyRef#sec-verification-debugging) and [speeding up slow proofs](https://dafny.org/latest/DafnyRef/DafnyRef#sec-verification-debugging-slow) in the reference manual may be helpful.
