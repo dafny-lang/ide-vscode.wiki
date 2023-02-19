@@ -12,7 +12,7 @@ Having them be methods is deprecated and will become illegal with Dafny 4.
 * `opaque` is now a keyword and may not be used as an identifier. It replaces the attribute `{:opaque}`, which is now deprecated.
 * These previously deprecated attributes are removed: `:heapQuantifier`, `:dllimport`, `:handle`.
 * Dafny uses a new version of Z3 by default (4.12.1), though it is still compatible with older Z3 versions. Some proofs may need to be updated to successfully verify.
-
+* We have begun the task of developing a set of Dafny libraries (see notes below).
 In addition, the IDE itself has new functionality. For example, we've started to add error explanations (both [here](https://dafny.org/dafny/HowToFAQ/Errors) and in the hover information of the IDE) and quick fixes, with more to come.
 
 These changes are described briefly below. The [Reference Manual](https://dafny.org/latest/DafnyRef/DafnyRef) gives more detail.
@@ -175,3 +175,16 @@ To continue using Z3 4.8.5 with Dafny 4.0:
 * Run Dafny with `--solver-path /path/to/z3` or `/proverOpt:PROVER_PATH=/path/to/z3`
 
 To update your proofs to work with Z3 4.12.1, the sections on [making proofs go through](https://dafny.org/latest/DafnyRef/DafnyRef#sec-verification-debugging) and [speeding up slow proofs](https://dafny.org/latest/DafnyRef/DafnyRef#sec-verification-debugging-slow) in the reference manual may be helpful.
+
+## Dafny libraries
+
+We need your input!
+We have begun the task of developing a set of Dafny libraries -- basic functionality that is needed by many Dafny users. 
+[Documentation](https://dafny.org/libraries) and a [draft reorganization of the existing modules](https://github/com/dafny-lang/libraries/src/dafny] is in Dafny's github repository. In particular, the development team would like your input as to
+what functionality is most important. As important are the overall goals for the these libraries:
+* be stable
+* contain useful functionality
+* uses of library code prove efficiently
+* compilations of the library code are available on all platforms (as much as possible) and run efficiently
+* as befits the term 'library', it is possible to automatically use just the portions of the code that are needed for a given program
+* is packaged conveniently for end-user use
