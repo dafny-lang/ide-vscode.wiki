@@ -10,7 +10,8 @@
 * The `PropagateFailure` and `Extract` members of a failure-compatible type are expected to be functions, not methods.
 Having them be methods is deprecated and will become illegal with Dafny 4.
 * `opaque` is now a keyword and may not be used as an identifier. It replaces the attribute `{:opaque}`, which is now deprecated.
-* These previously deprecated attributes are removed: `:heapQuantifier`, `:dllimport`, `:handle`.
+* These previously deprecated attributes are removed: `:heapQuantifier`, `:dllimport`, `:handle`. 
+* This previously deprecated option is removed: `/countVerificationErrors`
 * Dafny uses a new version of Z3 by default (4.12.1), though it is still compatible with older Z3 versions. Some proofs may need to be updated to successfully verify.
 * We have begun the task of developing a set of Dafny libraries (see notes below).
 * The IDE itself has new functionality. For example, we've started to add error explanations (both [here](https://dafny.org/dafny/HowToFAQ/Errors) and in the hover information of the IDE) and quick fixes, with more to come.
