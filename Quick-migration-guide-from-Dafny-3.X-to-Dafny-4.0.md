@@ -121,7 +121,7 @@ You can also make the change in two steps, which helps assure that nothing is mi
 
 ## Quantifier Syntax
 
-We decided to support [multiple per-variable range](https://github.com/dafny-lang/dafny/pull/2195) in comprehensions, separated by commas.
+We decided to support [multiple per-variable ranges](https://github.com/dafny-lang/dafny/pull/2195) in comprehensions, separated by commas.
 
 Before, the these two statements were equivalent
 ```dafny
@@ -162,6 +162,29 @@ If you are ready to migrate,
 * Only set comprehensions are sensitive to this change (because the `::` is optional).
 * Look at all the `set(?!<)` to find all the set comprehensions, and verify that they are not followed by a comma that could be captured by the set comprehension.
 * If that the case, wrap your comprehensions with parentheses, or provide an explicit term using `::` like `set x <- xs :: x`.
+
+## The built-in `char` type
+
+The `char` type in Dafny previously always had the same meaning as in languages such as Java and C#: any 16-bit value. The `string` type, which is (and remains) always a synonym for `seq<char>`, was therefore implicitly always encoded in UTF-16. This allowed invalid data, however: the Unicode standard specifies that surrogate code points always have to be used in valid pairs, but Dafny provided no such guarantee, and so, for example, any function to encode a Dafny string in UTF-8 had to be partial in order to reject this invalid data.
+
+The `--unicode-char` option was introduced to change the meaning of `char` to be any Unicode scalar value, the same as the Rust `char` or Go `rune` type. With this option enabled, a `seq<char>` is at least always a valid Unicode string for interchange. In Dafny 4.0, this option is enabled by default.
+
+The option also has two other, more minor side-effects:
+
+1. String and character literals no longer support `\uXXXX` escape sequences for UTF-16 code points, and instead support `\U{X..X}` Unicode scalar value escape sequences of up to six characters. See http://dafny.org/dafny/DafnyRef/DafnyRef#sec-characters for details.
+2. The printed form of characters and strings becomes more consistent across all backends. This is not strongly specified in the Dafny language, but the details are described in [this note](https://github.com/dafny-lang/dafny/blob/master/docs/Compilation/StringsAndChars.md#printing-strings-and-characters). 
+
+**Migration instructions**
+
+This change is unlikely to cause any verification changes in most codebases. If anything, a verification failure is likely to indicate  hidden assumptions about how strings are being processed! As with the other options, you can choose to opt-out of the new behavior using the `--unicode-char:false` option.
+
+If you have existing code that depends on a 16-bit wide definition of `char`, you can define your own custom type to use instead:
+
+```dafny
+newtype char16 = c: int | 0 <= c < 0x1_0000
+```
+
+`--unicode-char` changes the runtime representation of the `char` type, and so if you have `{:extern}` definitions that use `string` or `char` in their signatures, it will cause compilation or runtime errors, depending on the target programming language. The details of what types are used in each backend are documented [here](https://github.com/dafny-lang/dafny/blob/master/docs/Compilation/StringsAndChars.md).
 
 ## Z3 version
 
