@@ -47,7 +47,7 @@ The rules around definite assignment are now stricter, to aid in assuring soundn
 - `--enforce-determinism` : enforces a strict rule of variables needing to be assigned a value before they are used and that all compiled constructs must be deterministic, so that the resulting programs produce the same results on each run
 - (default) : strict definite assignment, but not necessarily deterministic
 - `--relax-definite-assignment` : more relaxed rules abut definite assignment
-Note that 'definite assignment' means that their was an assignment to a variable, not that it is known what the assigned value is.
+Note that 'definite assignment' means that there was an assignment to a variable, not that it is known what the assigned value is.
 
 As an example of the change:
 ```dafny
